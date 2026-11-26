@@ -76,7 +76,7 @@ On first startup, a **System Administrator** account and role are seeded automat
 | Field | Default value |
 |---|---|
 | Email | `admin` |
-| Password | value of `ADMIN_DEFAULT_PASSWORD` env var, or `admin123` |
+| Password | value of `ADMIN_DEFAULT_PASSWORD` env var, or a random password printed once in the server log |
 
 Change this password immediately after the first login.
 
@@ -92,7 +92,7 @@ See [docs/configuration.md](docs/configuration.md) for the full reference.
 | `JWT_SECRET` | Yes | Secret used to sign JWT tokens |
 | `GMAIL_MAIL` | Yes | Gmail address for sending emails |
 | `GMAIL_PASS` | Yes | Gmail app password |
-| `ADMIN_DEFAULT_PASSWORD` | No | Overrides the seeded admin password |
+| `ADMIN_DEFAULT_PASSWORD` | No | Temporary password for the seeded admin (random if not set) |
 | `PORT` | No | HTTP port (default `8080`) |
 | `ENVIRONMENT` | No | Any non-empty value enables HTTP request logging |
 

@@ -21,10 +21,10 @@ GMAIL_PASS=your-gmail-app-password
 # HTTP port. Defaults to 8080 if not set.
 PORT=8080
 
-# Default password for the seeded admin account.
-# Defaults to 'admin123' if not set.
-# Change this before the first run in any non-local environment.
-ADMIN_DEFAULT_PASSWORD=admin123
+# Temporary password for the seeded admin account.
+# If not set, a random password is generated on first startup and printed
+# once in the server log.
+ADMIN_DEFAULT_PASSWORD=
 
 # Set to any non-empty value to enable HTTP request logging (Morgan).
 ENVIRONMENT=development
@@ -50,7 +50,7 @@ On every startup the API checks whether a **System Administrator** role and an `
 | Field | Default |
 |---|---|
 | Email | `admin` |
-| Password | `ADMIN_DEFAULT_PASSWORD` or `admin123` |
+| Password | `ADMIN_DEFAULT_PASSWORD`, or a random password printed once in the server log |
 | Role | System Administrator (all permissions, index `0`) |
 
 The seeded password should be changed immediately after the first login via the panel.

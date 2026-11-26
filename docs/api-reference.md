@@ -17,7 +17,7 @@ Login with email and password. Returns a JWT token and the current user object.
 ```json
 {
   "email": "admin",
-  "password": "admin123"
+  "password": "<your-password>"
 }
 ```
 

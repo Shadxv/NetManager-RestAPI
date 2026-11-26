@@ -1,11 +1,19 @@
 'use strict';
 
+import { randomBytes } from 'crypto';
 import { newUser, Role } from '@/models';
 import { Roles, Users } from '@db/entities';
 import { PermissionFlags } from '@/constants';
 
 const DEFAULT_EMAIL = 'admin';
-const DEFAULT_TEMP_PASSWORD = process.env.ADMIN_DEFAULT_PASSWORD || 'admin123';
+
+// Never fall back to a hardcoded password: if none is configured, generate a
+// random one and print it once, so every installation gets a different secret.
+function resolveInitialPassword(): { password: string; generated: boolean } {
+    const configured = process.env.ADMIN_DEFAULT_PASSWORD;
+    if (configured) return { password: configured, generated: false };
+    return { password: randomBytes(18).toString('base64url'), generated: true };
+}
 
 async function createSystemRole(): Promise<Role> {
     const systemRole = {
@@ -20,6 +28,7 @@ async function createSystemRole(): Promise<Role> {
 }
 
 async function createSystemUser(role: Role) {
+    const { password, generated } = resolveInitialPassword();
     const createdUser: {
         user: {
             email: string;
@@ -28,10 +37,14 @@ async function createSystemUser(role: Role) {
             tempPasswordExpires: Date;
             createdBy: string;
         };
-    } = await newUser(DEFAULT_EMAIL, role.id, undefined, undefined, DEFAULT_TEMP_PASSWORD);
+    } = await newUser(DEFAULT_EMAIL, role.id, undefined, undefined, password);
 
     await Users.insertOne(createdUser.user);
     console.log('[SEEDER] Created default user.');
+    if (generated) {
+        console.log(`[SEEDER] Temporary password for '${DEFAULT_EMAIL}': ${password}`);
+        console.log('[SEEDER] It is shown only once. Log in and change it right away.');
+    }
 }
 
 export async function initializeSystemUserAndRole(): Promise<void> {
